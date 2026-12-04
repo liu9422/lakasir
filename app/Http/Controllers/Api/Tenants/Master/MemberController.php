@@ -27,7 +27,7 @@ class MemberController extends Controller
         $member->fill($request->only(['name', 'email']));
         $member->save();
 
-        return $this->success([], 'success creating items');
+        return $this->success([], __('success creating items'));
     }
 
     public function show(Member $member)
@@ -41,14 +41,14 @@ class MemberController extends Controller
         $member->fill($request->only(['name', 'email']));
         $member->update();
 
-        return $this->success([], 'success updating items');
+        return $this->success([], __('success updating items'));
     }
 
     public function destroy(Member $member)
     {
         $member->delete();
 
-        return $this->success([], 'success deleting items');
+        return $this->success([], __('success deleting items'));
     }
 
     private function rules(?Member $member): array

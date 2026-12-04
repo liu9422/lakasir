@@ -2,9 +2,7 @@
 
 namespace App\Constants;
 
-use Sheenazien8\Konstantiq\ConstanstAbstraction;
-
-class StockType extends ConstanstAbstraction
+class StockType extends Constant
 {
     public const in = 'in';
 

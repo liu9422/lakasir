@@ -46,6 +46,28 @@ test('user can update the profile', function () {
     ]);
 });
 
+test('user can select simplified chinese as the profile locale', function () {
+    $user = User::first();
+
+    actingAs($user)->putJson('/api/auth/me', [
+        'locale' => 'zh_CN',
+    ])->assertOk();
+
+    $this->assertDatabaseHas('profiles', [
+        'user_id' => $user->id,
+        'locale' => 'zh_CN',
+    ]);
+});
+
+test('user cannot select an unsupported profile locale', function () {
+    $user = User::first();
+
+    actingAs($user)->putJson('/api/auth/me', [
+        'locale' => 'invalid_LOCALE',
+    ])->assertUnprocessable()
+        ->assertJsonValidationErrors('locale');
+});
+
 /* test('user can update the profile with photo', function () { */
 /*     $user = User::first(); */
 /**/

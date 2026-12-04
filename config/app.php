@@ -119,6 +119,14 @@ return [
 
     'locale' => env('APP_LOCAL', 'en'),
 
+    'supported_locales' => [
+        'id' => 'Bahasa Indonesia',
+        'en' => 'English',
+        'es' => 'Español',
+        'ar' => 'العربية',
+        'zh_CN' => '简体中文',
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Application Fallback Locale

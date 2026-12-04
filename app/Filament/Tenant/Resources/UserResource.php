@@ -31,18 +31,19 @@ class UserResource extends Resource
         return $form
             ->schema([
                 TextInput::make('name')
-                    ->label('Name')
+                    ->label(__('Name'))
                     ->required(),
                 TextInput::make('email')
-                    ->label('Email')
+                    ->label(__('Email'))
                     ->unique(ignoreRecord: true)
                     ->email()
                     ->required(),
                 TextInput::make('profile.phone')
-                    ->label('Phone'),
+                    ->label(__('Phone')),
                 TextInput::make('profile.address')
-                    ->label('Address'),
+                    ->label(__('Address')),
                 TextInput::make('password')
+                    ->translateLabel()
                     ->password()
                     ->revealable(filament()->arePasswordsRevealable())
                     ->dehydrateStateUsing(fn ($state): string => Hash::make($state))
@@ -52,9 +53,9 @@ class UserResource extends Resource
                 TextInput::make('password_confirmation')
                     ->password()
                     ->revealable(filament()->arePasswordsRevealable())
-                    ->label('Confirm New Password'),
+                    ->label(__('Confirm New Password')),
                 Select::make('roles')
-                    ->label('Roles')
+                    ->label(__('Roles'))
                     ->default(fn (): ?int => RoleModel::query()
                         ->where('name', RoleName::admin)
                         ->where('company_id', Company::currentId())
@@ -80,19 +81,21 @@ class UserResource extends Resource
             ->defaultSort('created_at', 'desc')
             ->columns([
                 TextColumn::make('name')
+                    ->translateLabel()
                     ->searchable(),
                 TextColumn::make('email')
+                    ->translateLabel()
                     ->searchable(),
                 TextColumn::make('profile.phone')
                     ->searchable()
-                    ->label('Phone'),
+                    ->label(__('Phone')),
                 TextColumn::make('profile.address')
-                    ->label('Address'),
+                    ->label(__('Address')),
                 TextColumn::make('roles.0.name')
                     ->visible(hasFeatureAndPermission(Role::class))
-                    ->label('Role'),
+                    ->label(__('Role')),
                 Tables\Columns\IconColumn::make('owner_in_shop')
-                    ->label('Owner')
+                    ->label(__('Owner'))
                     ->boolean()
                     ->getStateUsing(fn (User $record): bool => $record->isOwner()),
             ])

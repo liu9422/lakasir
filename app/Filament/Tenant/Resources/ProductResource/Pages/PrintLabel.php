@@ -86,6 +86,7 @@ class PrintLabel extends Page implements HasForms
                             ])
                             ->translateLabel(),
                         Action::make('Apply setting')
+                            ->label(__('Apply setting'))
                             ->color(Color::Green)
                             ->action('applySetting')
                             ->icon('heroicon-s-cog-6-tooth')

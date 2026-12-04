@@ -114,6 +114,7 @@ class PurchasingResource extends Resource
                     ->translateLabel(),
                 TextColumn::make('status')
                     ->badge()
+                    ->formatStateUsing(fn (string $state): string => PurchasingStatus::getTitle($state))
                     ->icon(fn (string $state): string => match ($state) {
                         PurchasingStatus::pending => 'heroicon-s-clock',
                         PurchasingStatus::reviewing => 'heroicon-s-eye',
@@ -131,9 +132,8 @@ class PurchasingResource extends Resource
                     Tables\Actions\ViewAction::make(),
                     Tables\Actions\EditAction::make(),
                     Action::make('set_paid')
-                        ->translateLabel()
                         ->label(function (Purchasing $purchasing) {
-                            return $purchasing->payment_status ? 'Set unpaid' : 'Set paid';
+                            return $purchasing->payment_status ? __('Set unpaid') : __('Set paid');
                         })
                         ->action(function (Purchasing $purchasing) {
                             $purchasing->payment_status = ! $purchasing->payment_status;
@@ -141,8 +141,10 @@ class PurchasingResource extends Resource
                         })
                         ->icon('heroicon-s-pencil-square'),
                     Action::make('update_status')
+                        ->label(__('Update status'))
                         ->form([
                             Select::make('status')
+                                ->translateLabel()
                                 ->required()
                                 ->options(Arr::where(PurchasingStatus::all()->toArray(), function ($key) {
                                     if ($key == PurchasingStatus::approved) {
@@ -167,16 +169,20 @@ class PurchasingResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('status')
+                    ->translateLabel()
                     ->options(PurchasingStatus::all()->toArray()),
                 Filter::make('date')
+                    ->translateLabel()
                     ->form([
                         DatePicker::make('start_date')
+                            ->translateLabel()
                             ->native(false)
                             ->format('Y-m-d')
                             ->timezone(Profile::get()->timezone)
                             ->date()
                             ->closeOnDateSelection(),
                         DatePicker::make('end_date')
+                            ->translateLabel()
                             ->native(false)
                             ->format('Y-m-d')
                             ->timezone(Profile::get()->timezone)
@@ -188,7 +194,10 @@ class PurchasingResource extends Resource
                             return null;
                         }
 
-                        return Carbon::parse($data['start_date'])->toFormattedDateString().' s/d '.Carbon::parse($data['end_date'])->toFormattedDateString();
+                        return __(':start to :end', [
+                            'start' => Carbon::parse($data['start_date'])->translatedFormat('M j, Y'),
+                            'end' => Carbon::parse($data['end_date'])->translatedFormat('M j, Y'),
+                        ]);
                     })
                     ->query(function (Builder $query, array $data): Builder {
                         $startDate = $data['start_date'];

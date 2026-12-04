@@ -150,13 +150,7 @@
       },
       load() {
           if (window.Html5Qrcode) return Promise.resolve();
-          return new Promise((resolve, reject) => {
-              const script = document.createElement('script');
-              script.src = 'https://unpkg.com/html5-qrcode';
-              script.onload = resolve;
-              script.onerror = reject;
-              document.head.appendChild(script);
-          });
+          return window.loadHtml5Qrcode();
       },
       async start() {
           this.error = null;

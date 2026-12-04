@@ -26,7 +26,7 @@ class AuthenticatedSessionController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Yay! success to login',
+            'message' => __('Yay! success to login'),
             'data' => array_merge($user->toArray(), [
                 'token' => $token->plainTextToken,
                 'permissions' => $user->getAllPermissions()

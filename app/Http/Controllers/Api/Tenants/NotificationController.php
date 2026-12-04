@@ -22,7 +22,7 @@ class NotificationController extends Controller
                     ->where('type', '!=', 'Filament\Notifications\DatabaseNotification')
                     ->get()
             ))
-            ->setMessage('success get notification')
+            ->setMessage(__('success get notification'))
             ->present();
     }
 
@@ -45,7 +45,7 @@ class NotificationController extends Controller
         }
 
         return $this->buildResponse()
-            ->setMessage('Success delete the notification')
+            ->setMessage(__('Success delete the notification'))
             ->present();
 
     }
@@ -55,7 +55,7 @@ class NotificationController extends Controller
         auth()->user()->notifications()->delete();
 
         return $this->buildResponse()
-            ->setMessage('Success cleared the notification')
+            ->setMessage(__('Success cleared the notification'))
             ->present();
 
     }

@@ -21,7 +21,7 @@
               </a>
 
               <button x-on:click="$dispatch('open-modal', {id: 'qr-scanner-modal'})" type="button"
-                class="rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Scan with camera">
+                class="rounded-full p-2 hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="{{ __('Scan with camera') }}">
                 <x-heroicon-o-qr-code class="h-8 w-8 text-gray-900 dark:text-gray-300" />
               </button>
 
@@ -68,7 +68,7 @@
                     </div>
                   </x-filament::dropdown.list.item>
                   <x-filament::dropdown.list.item>
-                    <p class="flex gap-x-2" wire:confirm="Are you sure you want to clear all of the items?"
+                    <p class="flex gap-x-2" wire:confirm="{{ __('Are you sure you want to clear all of the items?') }}"
                       wire:click.prevent="clearCart">
                       <x-heroicon-o-trash class="h-5 w-5 cursor-pointer text-gray-900 dark:text-gray-300" />
                       <span>{{ __('Clear') }} </span>
@@ -422,7 +422,7 @@
           </path>
         </svg>
         <p class="mt-4 text-lg font-medium text-gray-600 dark:text-gray-300">
-          Processing product...
+          {{ __('Processing product...') }}
         </p>
       </div>
 
@@ -583,7 +583,7 @@
             .title('@lang('You should choose the printer first in printer setting')')
             .danger()
             .actions([
-              new FilamentNotificationAction('Setting')
+              new FilamentNotificationAction(@js(__('Setting')))
               .icon('heroicon-o-cog-6-tooth')
               .button()
               .url('/member/printer'),
@@ -612,7 +612,7 @@
           printerAction.table(['@lang('Payment method')', selling.payment_method?.name ?? '']);
           if (selling.member != undefined && selling.member != null) {
             printerAction
-              .table(['Member', selling.member.name]);
+              .table([@js(__('Member')), selling.member.name]);
           }
           printerAction
             .text('-------------------------------');
@@ -785,19 +785,23 @@
 
       // Initialize QR scanner when modal opens
       if (event.id === 'qr-scanner-modal') {
-        // Create scanner instance only once (singleton pattern)
-        if (!html5QrcodeScanner) {
-          html5QrcodeScanner = new Html5QrcodeScanner(
-            "qr-reader",
-            {
-              fps: 10,
-              qrbox: { width: 300, height: 200 },
-              rememberLastUsedCamera: true
-            },
-            false // verbose mode disabled
-          );
-        }
-        html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+        window.loadHtml5Qrcode()
+          .then(() => {
+            // Create scanner instance only once (singleton pattern)
+            if (!html5QrcodeScanner) {
+              html5QrcodeScanner = new Html5QrcodeScanner(
+                "qr-reader",
+                {
+                  fps: 10,
+                  qrbox: { width: 300, height: 200 },
+                  rememberLastUsedCamera: true
+                },
+                false // verbose mode disabled
+              );
+            }
+            html5QrcodeScanner.render(onScanSuccess, onScanFailure);
+          })
+          .catch(err => console.error('Failed to load the barcode scanner.', err));
       }
 
 
@@ -878,7 +882,7 @@
 
       // Show success notification
       new FilamentNotification()
-        .title('Product added')
+        .title(@js(__('Product added')))
         .success()
         .duration(3000)
         .send();

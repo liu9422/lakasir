@@ -46,7 +46,7 @@
     @if ($at)
       <div class="flex justify-between gap-2">
         <dt>{{ __('Date') }}</dt>
-        <dd class="text-right">{{ $at->format('d M Y H:i') }}</dd>
+        <dd class="text-right">{{ $at->translatedFormat('d M Y H:i') }}</dd>
       </div>
     @endif
     @if ($selling->user)

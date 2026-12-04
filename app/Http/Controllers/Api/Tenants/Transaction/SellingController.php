@@ -34,7 +34,7 @@ class SellingController extends Controller
 
         return $this->buildResponse()
             ->setData(SellingCollection::collection($sellings))
-            ->setMessage('success get sellings')
+            ->setMessage(__('success get sellings'))
             ->present();
     }
 
@@ -44,7 +44,7 @@ class SellingController extends Controller
         $selling->load(['member', 'paymentMethod', 'sellingDetails.product', 'user']);
 
         return $this->buildResponse()
-            ->setMessage('success create selling')
+            ->setMessage(__('success create selling'))
             ->setData(new SellingCollection($selling))
             ->present();
     }
@@ -55,7 +55,7 @@ class SellingController extends Controller
 
         return $this->buildResponse()
             ->setData(new SellingCollection($selling))
-            ->setMessage('success get selling')
+            ->setMessage(__('success get selling'))
             ->present();
     }
 }

@@ -1,5 +1,20 @@
 let selectedDevice = null;
 
+function showPrinterSettingNotification() {
+  const translations = window.lakasirTranslations || {};
+
+  new FilamentNotification()
+    .title(translations.printerRequired || 'You should choose the printer first in printer setting')
+    .danger()
+    .actions([
+      new FilamentNotificationAction(translations.setting || 'Setting')
+        .icon('heroicon-o-cog-6-tooth')
+        .button()
+        .url('/member/printer'),
+    ])
+    .send();
+}
+
 /**
  * Retrieve printer settings from localStorage.
  * 
@@ -49,16 +64,7 @@ async function printToUSBPrinter(text) {
       console.log('Data sent to printer');
     } else {
       console.log('No USB device with the specified vendor ID found');
-      new FilamentNotification()
-        .title('You should choose the printer first in printer setting')
-        .danger()
-        .actions([
-          new FilamentNotificationAction('Setting')
-            .icon('heroicon-o-cog-6-tooth')
-            .button()
-            .url('/member/printer'),
-        ])
-        .send()
+      showPrinterSettingNotification();
     }
   } catch (e) {
     console.error(e);
@@ -134,4 +140,37 @@ function numberFormat(number) {
 
   return formatter.format(number);
 }
+
+/**
+ * Load the barcode scanner library on demand.
+ *
+ * It used to be registered as a panel asset, so every page (including the
+ * login page) waited on a remote CDN before it could finish loading. The
+ * library is now served from public/vendor and only fetched when a scanner
+ * is actually opened.
+ *
+ * @returns {Promise<void>}
+ */
+window.loadHtml5Qrcode = function () {
+  if (window.Html5QrcodeScanner) {
+    return Promise.resolve();
+  }
+
+  if (window.html5QrcodeLoading) {
+    return window.html5QrcodeLoading;
+  }
+
+  window.html5QrcodeLoading = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = '/vendor/html5-qrcode/html5-qrcode.min.js';
+    script.onload = () => resolve();
+    script.onerror = () => {
+      window.html5QrcodeLoading = null;
+      reject(new Error('Failed to load the barcode scanner.'));
+    };
+    document.head.appendChild(script);
+  });
+
+  return window.html5QrcodeLoading;
+};
 

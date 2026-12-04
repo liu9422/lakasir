@@ -32,7 +32,7 @@ class CategoryController extends Controller
         $category->save();
 
         return $this->buildResponse()
-            ->setMessage('success creating category')
+            ->setMessage(__('success creating category'))
             ->present();
     }
 
@@ -52,7 +52,7 @@ class CategoryController extends Controller
         $category->update();
 
         return $this->buildResponse()
-            ->setMessage('success updating category')
+            ->setMessage(__('success updating category'))
             ->present();
     }
 
@@ -61,13 +61,13 @@ class CategoryController extends Controller
         if ($category->products()->count() > 0) {
             return $this->buildResponse()
                 ->setCode(400)
-                ->setMessage('category has products')
+                ->setMessage(__('category has products'))
                 ->present();
         }
         $category->delete();
 
         return $this->buildResponse()
-            ->setMessage('success deleting category')
+            ->setMessage(__('success deleting category'))
             ->present();
     }
 }

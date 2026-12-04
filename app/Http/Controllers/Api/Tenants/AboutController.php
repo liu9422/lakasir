@@ -27,7 +27,7 @@ class AboutController extends Controller
         Setting::set('currency', $data['currency'] ?? 'IDR');
 
         return $this->buildResponse()
-            ->setMessage('About updated successfully')
+            ->setMessage(__('About updated successfully'))
             ->present();
     }
 }

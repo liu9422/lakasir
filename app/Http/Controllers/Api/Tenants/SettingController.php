@@ -19,26 +19,34 @@ class SettingController extends Controller
                 function ($attribute, $value, $fail) use ($request) {
                     if ($value == 'default_tax') {
                         if (! is_numeric($request->value)) {
-                            $fail('The '.$attribute.' should be numeric.');
+                            $fail(__('The :attribute should be numeric.', [
+                                'attribute' => __('validation.attributes.value'),
+                            ]));
 
                             return;
                         }
                         if ($request->value < 0 || $request->value > 100) {
-                            $fail('The '.$attribute.' should be between 0 and 100.');
+                            $fail(__('The :attribute should be between 0 and 100.', [
+                                'attribute' => __('validation.attributes.value'),
+                            ]));
 
                             return;
                         }
                     }
                     if (in_array($value, ['cash_drawer_enabled', 'secure_initial_price_enabled', 'secure_initial_price_using_pin'])) {
                         if (! is_bool($request->value)) {
-                            $fail('The '.$attribute.' should be boolean.');
+                            $fail(__('The :attribute should be boolean.', [
+                                'attribute' => __('validation.attributes.value'),
+                            ]));
 
                             return;
                         }
                     }
                     if ($value == 'selling_method') {
                         if (! in_array($request->value, ['fifo', 'lifo', 'normal'])) {
-                            $fail('The '.$attribute.' should be fifo or lifo.');
+                            $fail(__('The :attribute should be fifo or lifo.', [
+                                'attribute' => __('validation.attributes.value'),
+                            ]));
 
                             return;
                         }
@@ -51,7 +59,7 @@ class SettingController extends Controller
         Setting::set($request->key, $request->value);
 
         return $this->buildResponse()
-            ->setMessage('success update setting')
+            ->setMessage(__('success update setting'))
             ->present();
     }
 
@@ -59,7 +67,7 @@ class SettingController extends Controller
     {
         if (! in_array($key, array_merge(config('setting.key'), ['all']))) {
             return $this->buildResponse()
-                ->setMessage('key not found')
+                ->setMessage(__('key not found'))
                 ->setCode(404)
                 ->present();
         }

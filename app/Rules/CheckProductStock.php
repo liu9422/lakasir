@@ -31,7 +31,7 @@ class CheckProductStock implements DataAwareRule, ValidationRule
         $product = app(CheckoutProducts::class)->product((int) $dataProduct['product_id']);
 
         if (! $product) {
-            $fail('The product is not found.');
+            $fail(__('The product is not found.'));
 
             return;
         }
@@ -83,6 +83,6 @@ class CheckProductStock implements DataAwareRule, ValidationRule
      */
     public function message()
     {
-        return 'The stock of product less than from you request.';
+        return __('The stock of product less than from you request.');
     }
 }

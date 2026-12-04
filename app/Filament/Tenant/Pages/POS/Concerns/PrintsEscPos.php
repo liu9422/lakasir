@@ -60,7 +60,7 @@ trait PrintsEscPos
 
         $rows[] = $this->escposPair(__('Code'), (string) $selling->code);
         if ($at) {
-            $rows[] = $this->escposPair(__('Date'), $at->format('d M Y H:i'));
+            $rows[] = $this->escposPair(__('Date'), $at->translatedFormat('d M Y H:i'));
         }
         if ($user) {
             $rows[] = $this->escposPair(__('Cashier'), (string) ($user->name ?: $user->email));

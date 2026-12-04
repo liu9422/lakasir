@@ -32,7 +32,7 @@ class StockController extends Controller
         RecalculateEvent::dispatch(collect([$product]), []);
 
         return $this->buildResponse()
-            ->setMessage('success creating stock for '.$product->name)
+            ->setMessage(__('success creating stock for :product', ['product' => $product->name]))
             ->present();
     }
 
@@ -45,7 +45,7 @@ class StockController extends Controller
         RecalculateEvent::dispatch(collect([$product]), []);
 
         return $this->buildResponse()
-            ->setMessage('success deleting stock for '.$product->name)
+            ->setMessage(__('success deleting stock for :product', ['product' => $product->name]))
             ->present();
     }
 }

@@ -12,6 +12,7 @@
 /packages
 /public/build/manifest.json
 public/build
+/public/vendor/
 
 # Production env (never commit real .env)
 .env.production
@@ -37,6 +38,9 @@ version.txt
 .env.before_lerd
 .mcp.json
 .lerd.yaml
+
+# Local IDE configuration
+/.idea/
 
 # Local tooling and scratch files (not part of the project)
 .agents/

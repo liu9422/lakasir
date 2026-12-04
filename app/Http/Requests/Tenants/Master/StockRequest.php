@@ -26,7 +26,7 @@ class StockRequest extends FormRequest
         $product = $this->route('product');
         if ($product->is_non_stock) {
             throw ValidationException::withMessages([
-                'product' => 'product is not non stock',
+                'product' => __('product is not non stock'),
             ]);
         }
 
@@ -51,7 +51,9 @@ class StockRequest extends FormRequest
             'stock' => ['required'],
             'initial_price' => ['numeric', 'nullable', 'lte:selling_price', function ($attribute, $value, $fail) {
                 if ($this->request->get('type') == 'out') {
-                    $fail("$attribute is not allowed for out type");
+                    $fail(__(':attribute is not allowed for out type', [
+                        'attribute' => __('validation.attributes.'.$attribute),
+                    ]));
 
                     return false;
                 }
@@ -60,7 +62,9 @@ class StockRequest extends FormRequest
             }],
             'selling_price' => ['numeric', 'nullable', 'gte:initial_price', function ($attribute, $value, $fail) {
                 if ($this->request->get('type') == 'out') {
-                    $fail("$attribute is not allowed for out type");
+                    $fail(__(':attribute is not allowed for out type', [
+                        'attribute' => __('validation.attributes.'.$attribute),
+                    ]));
 
                     return false;
                 }

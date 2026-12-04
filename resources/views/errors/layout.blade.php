@@ -9,14 +9,14 @@
     };
 
     $status = match ($code) {
-        '401' => 'You need to sign in to see this.',
-        '402' => 'This page needs a payment on file.',
-        '403' => 'You do not have access to this page.',
-        '404' => 'The page you were looking for is not here.',
-        '419' => 'The page sat idle too long. Reload and try again.',
-        '429' => 'Too many requests. Wait a moment and try again.',
-        '503' => 'Lakasir is down for maintenance and will be back shortly.',
-        default => 'Something went wrong on our side.',
+        '401' => __('You need to sign in to see this.'),
+        '402' => __('This page needs a payment on file.'),
+        '403' => __('You do not have access to this page.'),
+        '404' => __('The page you were looking for is not here.'),
+        '419' => __('The page sat idle too long. Reload and try again.'),
+        '429' => __('Too many requests. Wait a moment and try again.'),
+        '503' => __('Lakasir is down for maintenance and will be back shortly.'),
+        default => __('Something went wrong on our side.'),
     };
 @endphp
 <!DOCTYPE html>

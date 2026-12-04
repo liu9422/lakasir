@@ -86,7 +86,7 @@ class ProductResource extends Resource
                     ->translateLabel(),
                 TextColumn::make('stocks_sum_stock')
                     ->sum('stocks', 'stock')
-                    ->label('stocks')
+                    ->label(__('Stocks'))
                     ->toggleable()
                     ->translateLabel()
                     ->visible(Feature::active(ProductStock::class))

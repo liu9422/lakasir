@@ -27,7 +27,7 @@ class ViewSelling extends ViewRecord
 
     public function getTitle(): string|Htmlable
     {
-        return 'View '.$this->getRecord()->code;
+        return __('View').' '.$this->getRecord()->code;
     }
 
     protected function getHeaderActions(): array

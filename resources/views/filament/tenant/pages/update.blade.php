@@ -1,7 +1,7 @@
 <x-filament::page>
   <div class="space-y-6" wire:poll.2s="pollLogs">
     <div class="text-center">
-      <h2 class="text-2xl font-bold tracking-tight">Software Update</h2>
+      <h2 class="text-2xl font-bold tracking-tight">{{ __('Software Update') }}</h2>
       <p class="text-sm text-gray-500">{{ __('Manage your version and keep Lakasir up to date.') }}</p>
     </div>
 
@@ -38,7 +38,7 @@
 
     @if (!empty($changelog))
       <div x-data="{ expanded: false }" class="rounded-xl bg-white p-6 shadow dark:bg-gray-900">
-        <h3 class="mb-2 text-lg font-semibold">Changelog</h3>
+        <h3 class="mb-2 text-lg font-semibold">{{ __('Changelog') }}</h3>
 
         <div class="prose max-w-none dark:prose-invert">
           {!! \Illuminate\Support\Str::markdown(
@@ -128,7 +128,7 @@
           window.addEventListener('beforeunload', e => {
               if (this.isUpdating) {
                   e.preventDefault();
-                  e.returnValue = 'Update in progress. Are you sure you want to leave?';
+                  e.returnValue = @js(__('Update in progress. Are you sure you want to leave?'));
               }
           });
 
@@ -143,7 +143,7 @@
       class="fixed inset-0 z-[1000] flex items-center justify-center bg-black bg-opacity-70">
       <div class="space-y-4 px-6 text-center">
         <x-heroicon-o-arrow-path class="mx-auto h-10 w-10 text-white" />
-        <h2 class="text-lg font-semibold text-white">System is updating...</h2>
+        <h2 class="text-lg font-semibold text-white">{{ __('System is updating...') }}</h2>
         <p class="text-sm text-white">
           {{ __('Please don’t close this page or navigate away while the update is in progress.') }}</p>
       </div>

@@ -59,7 +59,7 @@ class CloudClient
         $key ??= $this->licenseKey();
 
         if (blank(config('license.cloud_url')) || blank($key)) {
-            return ['ok' => false, 'message' => 'No cloud URL or license key is configured.'];
+            return ['ok' => false, 'message' => __('No cloud URL or license key is configured.')];
         }
 
         try {
@@ -73,20 +73,22 @@ class CloudClient
         } catch (ConnectionException $e) {
             Log::warning('License refresh could not reach the cloud', ['error' => $e->getMessage()]);
 
-            return ['ok' => false, 'message' => 'Could not reach the licence server.'];
+            return ['ok' => false, 'message' => __('Could not reach the licence server.')];
         }
 
         if (! $response->successful()) {
             return [
                 'ok' => false,
-                'message' => $response->json('message') ?: 'The licence server refused the request (HTTP '.$response->status().').',
+                'message' => $response->json('message') ?: __('The licence server refused the request (HTTP :status).', [
+                    'status' => $response->status(),
+                ]),
             ];
         }
 
         $token = $response->json('data.token');
 
         if (! is_string($token) || $token === '') {
-            return ['ok' => false, 'message' => 'The licence server returned no token.'];
+            return ['ok' => false, 'message' => __('The licence server returned no token.')];
         }
 
         $previous = \App\Models\License::token();
@@ -98,7 +100,7 @@ class CloudClient
             \App\Models\License::put($previous);
             $this->license->forgetClaims();
 
-            return ['ok' => false, 'message' => 'The returned token did not verify against this install.'];
+            return ['ok' => false, 'message' => __('The returned token did not verify against this install.')];
         }
 
         \App\Models\License::current()->update([
@@ -106,6 +108,6 @@ class CloudClient
             'last_refresh_error' => null,
         ]);
 
-        return ['ok' => true, 'message' => 'Licence refreshed.'];
+        return ['ok' => true, 'message' => __('Licence refreshed.')];
     }
 }

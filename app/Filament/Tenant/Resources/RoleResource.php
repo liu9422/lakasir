@@ -29,24 +29,24 @@ class RoleResource extends Resource
                     ->translateLabel()
                     ->required(),
                 CheckboxList::make('webPermissions')
-                    ->label('Web app permissions')
+                    ->label(__('Web app permissions'))
                     ->bulkToggleable()
                     ->columns(4)
                     ->relationship(
                         titleAttribute: 'name',
                         modifyQueryUsing: fn ($query) => $query->where('guard_name', 'web')
                     )
-                    ->noSearchResultsMessage('No permissions found.')
+                    ->noSearchResultsMessage(__('No permissions found.'))
                     ->searchable(),
                 CheckboxList::make('mobilePermissions')
-                    ->label('Mobile app permissions')
+                    ->label(__('Mobile app permissions'))
                     ->bulkToggleable()
                     ->columns(4)
                     ->relationship(
                         titleAttribute: 'name',
                         modifyQueryUsing: fn ($query) => $query->where('guard_name', 'sanctum')
                     )
-                    ->noSearchResultsMessage('No permissions found.')
+                    ->noSearchResultsMessage(__('No permissions found.'))
                     ->searchable(),
             ])->columns(1);
     }

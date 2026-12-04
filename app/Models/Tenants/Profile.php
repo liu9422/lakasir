@@ -64,12 +64,7 @@ class Profile extends Model
                 ->searchable(),
             Select::make('locale')
                 ->label(__('Language'))
-                ->options([
-                    'id' => 'Bahasa Indonesia',
-                    'en' => 'English',
-                    'es' => 'Español',
-                    'ar' => 'العربية',
-                ]),
+                ->options(config('app.supported_locales')),
             FileUpload::make('photo')
                 ->disk(config('filesystems.upload_disk'))
                 ->directory('profile')

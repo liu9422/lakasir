@@ -2,9 +2,7 @@
 
 namespace App\Constants;
 
-use Sheenazien8\Konstantiq\ConstanstAbstraction;
-
-class VoucherType extends ConstanstAbstraction
+class VoucherType extends Constant
 {
     const flat = 'flat';
 

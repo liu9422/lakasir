@@ -43,7 +43,7 @@ class About extends Model
                 ->live()
                 ->required(),
             TextInput::make('other_business_type')
-                ->label('Lainnya')
+                ->label(__('Other'))
                 ->visible(fn (Get $get): bool => $get('business_type') == 'other')
                 ->required(fn (Get $get): bool => $get('business_type') == 'other')
                 ->string(),

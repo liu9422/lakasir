@@ -54,7 +54,7 @@ class LoginRequest extends FormRequest
             $user = User::where('email', $this->email)->first();
             if ($user && $user->hasVerifiedEmail() === false && Hash::check($this->password, $user->password)) {
                 throw ValidationException::withMessages([
-                    'email' => 'Email is not verified, please check your email to verify your account',
+                    'email' => __('Email is not verified, please check your email to verify your account'),
                 ]);
             }
             RateLimiter::hit($this->throttleKey());

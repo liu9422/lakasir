@@ -1,7 +1,7 @@
 @php
     $code = '503';
     $title = __('You are offline');
-    $status = 'Lakasir cannot reach the network. Reconnect and the page will reload itself.';
+    $status = __('Lakasir cannot reach the network. Reconnect and the page will reload itself.');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">

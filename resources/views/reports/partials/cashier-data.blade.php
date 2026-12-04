@@ -1,6 +1,6 @@
 <div class="max-w-full">
   <div class="text-center space-y-2">
-    <h1 class="text-3xl font-semibold">Laporan kasir</h1>
+    <h1 class="text-3xl font-semibold">{{ __('Cashier Report') }}</h1>
     <h3 class="text-xl">{{ $header['shop_name'] }}</h3>
   </div>
   <p class="mb-4">{{ __('Period') }}: <b>{{ $header['start_date'] }} - {{ $header['end_date'] }}</b></p>
@@ -51,7 +51,7 @@
             <x-table-cell class="number"><b>({{ $report['total']['discount_selling'] }})</b></x-table-cell>
           </x-table-row>
           <x-table-row>
-            <x-table-cell colspan="6"><b>Total</b></x-table-cell>
+            <x-table-cell colspan="6"><b>{{ __('Total') }}</b></x-table-cell>
             <x-table-cell class="number"><b>{{ $report['total']['grand_total'] }}</b></x-table-cell>
           </x-table-row>
         </tbody>

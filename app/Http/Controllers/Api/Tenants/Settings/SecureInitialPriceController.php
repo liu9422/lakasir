@@ -14,7 +14,7 @@ class SecureInitialPriceController extends Controller
     {
         if (! Setting::get('secure_initial_price_enabled', false)) {
             return $this->buildResponse()
-                ->setMessage('secure initial price is not enabled')
+                ->setMessage(__('secure initial price is not enabled'))
                 ->setCode(403)
                 ->present();
         }
@@ -27,14 +27,14 @@ class SecureInitialPriceController extends Controller
         if ($request->filled('old_password')) {
             if (! auth()->user()->secureInitialPrice) {
                 return $this->buildResponse()
-                    ->setMessage('secure initial price password has not been set')
+                    ->setMessage(__('secure initial price password has not been set'))
                     ->setCode(403)
                     ->present();
             }
 
             if (! Hash::check($request->old_password, auth()->user()->secureInitialPrice->password)) {
                 return $this->buildResponse()
-                    ->setMessage('old password is not valid')
+                    ->setMessage(__('old password is not valid'))
                     ->setCode(403)
                     ->present();
             }
@@ -44,13 +44,13 @@ class SecureInitialPriceController extends Controller
             ]);
 
             return $this->buildResponse()
-                ->setMessage('secure initial price password has been updated')
+                ->setMessage(__('secure initial price password has been updated'))
                 ->present();
         }
 
         if (auth()->user()->secureInitialPrice) {
             return $this->buildResponse()
-                ->setMessage('secure initial price password has already been set')
+                ->setMessage(__('secure initial price password has already been set'))
                 ->setCode(403)
                 ->present();
         }
@@ -60,7 +60,7 @@ class SecureInitialPriceController extends Controller
         ]);
 
         return $this->buildResponse()
-            ->setMessage('secure initial price password has been set')
+            ->setMessage(__('secure initial price password has been set'))
             ->present();
     }
 
@@ -68,7 +68,7 @@ class SecureInitialPriceController extends Controller
     {
         if (! Setting::get('secure_initial_price_enabled', false)) {
             return $this->buildResponse()
-                ->setMessage('secure initial price is not enabled')
+                ->setMessage(__('secure initial price is not enabled'))
                 ->setCode(403)
                 ->present();
         }
@@ -85,13 +85,13 @@ class SecureInitialPriceController extends Controller
 
         if (! $checkMethod) {
             return $this->buildResponse()
-                ->setMessage('secure initial price password is not valid')
+                ->setMessage(__('secure initial price password is not valid'))
                 ->setCode(403)
                 ->present();
         }
 
         return $this->buildResponse()
-            ->setMessage('secure initial price password is valid')
+            ->setMessage(__('secure initial price password is valid'))
             ->present();
     }
 }

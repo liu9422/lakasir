@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Http;
 
@@ -29,15 +30,38 @@ class UpdateChecker
 
     private function fetchAndCacheApiResponse(): ?array
     {
-        return cache()->remember('api_response', now()->addMinutes(60 * 8), function () {
-            $response = Http::get($this->url);
+        $cached = cache()->get('api_response');
 
-            if (! $response->ok()) {
-                return null;
-            }
+        if (is_array($cached)) {
+            return $cached;
+        }
 
-            return $response->json();
-        });
+        // A failed lookup used to throw out of cache()->remember(), so every
+        // panel page retried the request and waited for the default timeout.
+        // Remember the failure for a short while instead.
+        if (cache()->get('api_response_unavailable')) {
+            return null;
+        }
+
+        try {
+            $response = Http::connectTimeout(3)->timeout(5)->get($this->url);
+        } catch (ConnectionException) {
+            cache()->put('api_response_unavailable', true, now()->addMinutes(10));
+
+            return null;
+        }
+
+        if (! $response->ok()) {
+            cache()->put('api_response_unavailable', true, now()->addMinutes(10));
+
+            return null;
+        }
+
+        $payload = $response->json();
+
+        cache()->put('api_response', $payload, now()->addMinutes(60 * 8));
+
+        return $payload;
     }
 
     public function getLatestVersion(): ?string

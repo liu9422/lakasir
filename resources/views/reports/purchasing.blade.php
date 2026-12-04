@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="UTF-8">
-    <title>Report</title>
+    <title>{{ __('Report') }}</title>
     <style>
         body {
             font-family: Arial, sans-serif;

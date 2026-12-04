@@ -6,7 +6,7 @@
           <div class="flex max-w-max" style="">
             <div class="fi-ta-text-item inline-flex items-center gap-1.5">
               <span class="fi-ta-text-item-label text-lg leading-6 text-gray-950 dark:text-white font-semibold" style="">
-                Total:
+                {{ __('Total') }}:
               </span>
             </div>
           </div>

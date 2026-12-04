@@ -10,6 +10,7 @@ use App\Models\Tenants\User;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 
 class ProfileController extends Controller
 {
@@ -28,6 +29,7 @@ class ProfileController extends Controller
             'phone' => ['nullable', 'string', 'digits_between:10,13'],
             'address' => ['nullable', 'string'],
             'uploaded_file_id' => ['nullable', 'integer', 'exists:uploaded_files,id'],
+            'locale' => ['sometimes', 'nullable', 'string', Rule::in(array_keys(config('app.supported_locales')))],
         ]);
 
         try {
@@ -71,7 +73,7 @@ class ProfileController extends Controller
         }
 
         return $this->buildResponse()
-            ->setMessage('Profile updated successfully')
+            ->setMessage(__('Profile updated successfully'))
             ->present();
     }
 }

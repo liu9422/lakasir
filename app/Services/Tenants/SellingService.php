@@ -220,7 +220,7 @@ class SellingService
     {
         if (Setting::get('cash_drawer_enabled', false) && ! CashDrawer::lastOpened()->exists()) {
             throw ValidationException::withMessages([
-                'cash_drawer' => 'Cash drawer is not opened',
+                'cash_drawer' => __('Cash drawer is not opened'),
             ]);
         }
     }
@@ -294,7 +294,7 @@ class SellingService
 
         if (! $this->paymentMethod($totals['payment_method_id'])?->is_credit && $totals['payed_money'] < $totals['amount_due']) {
             $validator->errors()->add('payed_money', __('validation.gte.numeric', [
-                'attribute' => 'payed money',
+                'attribute' => __('Payed money'),
                 'value' => $totals['amount_due'],
             ]));
         }

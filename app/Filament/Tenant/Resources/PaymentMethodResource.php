@@ -32,12 +32,12 @@ class PaymentMethodResource extends Resource
                     ->translateLabel()
                     ->columnSpanFull(),
                 Card::make([
-                    Checkbox::make('is_cash')->inline(),
-                    Checkbox::make('is_debit')->inline(),
-                    Checkbox::make('is_credit')->inline(),
-                    Checkbox::make('is_wallet')->inline(),
+                    Checkbox::make('is_cash')->translateLabel()->inline(),
+                    Checkbox::make('is_debit')->translateLabel()->inline(),
+                    Checkbox::make('is_credit')->translateLabel()->inline(),
+                    Checkbox::make('is_wallet')->translateLabel()->inline(),
                     Checkbox::make('is_qris')
-                        ->label('Is QRIS')
+                        ->label(__('Is QRIS'))
                         ->inline()
                         ->live(),
                 ]),
@@ -61,52 +61,61 @@ class PaymentMethodResource extends Resource
                     ->translateLabel()
                     ->searchable(),
                 TextColumn::make('is_cash')
+                    ->translateLabel()
                     ->badge()
                     ->icon(fn (string $state): string => $state === 'Yes' ? 'heroicon-s-banknotes' : 'heroicon-s-x-circle')
                     ->getStateUsing(function (PaymentMethod $pMethod) {
                         return $pMethod->is_cash ? 'Yes' : 'No';
                     })
+                    ->formatStateUsing(fn (string $state): string => __($state))
                     ->color(fn (string $state): string => match ($state) {
                         'No' => 'danger',
                         'Yes' => 'success',
                     }),
                 TextColumn::make('is_debit')
+                    ->translateLabel()
                     ->badge()
                     ->icon(fn (string $state): string => $state === 'Yes' ? 'heroicon-s-credit-card' : 'heroicon-s-x-circle')
                     ->getStateUsing(function (PaymentMethod $pMethod) {
                         return $pMethod->is_debit ? 'Yes' : 'No';
                     })
+                    ->formatStateUsing(fn (string $state): string => __($state))
                     ->color(fn (string $state): string => match ($state) {
                         'No' => 'danger',
                         'Yes' => 'success',
                     }),
                 TextColumn::make('is_credit')
+                    ->translateLabel()
                     ->badge()
                     ->icon(fn (string $state): string => $state === 'Yes' ? 'heroicon-s-credit-card' : 'heroicon-s-x-circle')
                     ->getStateUsing(function (PaymentMethod $pMethod) {
                         return $pMethod->is_credit ? 'Yes' : 'No';
                     })
+                    ->formatStateUsing(fn (string $state): string => __($state))
                     ->color(fn (string $state): string => match ($state) {
                         'No' => 'danger',
                         'Yes' => 'success',
                     }),
                 TextColumn::make('is_wallet')
+                    ->translateLabel()
                     ->badge()
                     ->icon(fn (string $state): string => $state === 'Yes' ? 'heroicon-s-wallet' : 'heroicon-s-x-circle')
                     ->getStateUsing(function (PaymentMethod $pMethod) {
                         return $pMethod->is_wallet ? 'Yes' : 'No';
                     })
+                    ->formatStateUsing(fn (string $state): string => __($state))
                     ->color(fn (string $state): string => match ($state) {
                         'No' => 'danger',
                         'Yes' => 'success',
                     }),
                 TextColumn::make('is_qris')
-                    ->label('Is QRIS')
+                    ->label(__('Is QRIS'))
                     ->badge()
                     ->icon(fn (string $state): string => $state === 'Yes' ? 'heroicon-s-qr-code' : 'heroicon-s-x-circle')
                     ->getStateUsing(function (PaymentMethod $pMethod) {
                         return $pMethod->is_qris ? 'Yes' : 'No';
                     })
+                    ->formatStateUsing(fn (string $state): string => __($state))
                     ->color(fn (string $state): string => match ($state) {
                         'No' => 'danger',
                         'Yes' => 'success',

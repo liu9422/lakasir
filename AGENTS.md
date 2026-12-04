@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This is a multi-tenant Point of Sale (POS) application built with Laravel 11.x, Filament 3.x admin panel, and Livewire/Volt for reactive UI. Uses `stancl/tenancy` for multi-tenancy (database per tenant pattern).
+This is a multi-tenant Point of Sale (POS) application built with Laravel 12.x, Filament 3.x admin panel, and Livewire/Volt for reactive UI. Uses `stancl/tenancy` for multi-tenancy (database per tenant pattern).
 
 ## Build/Lint/Test Commands
 

@@ -57,3 +57,13 @@ test('saving a profile with a password rehashes it', function () {
 
     expect(Hash::check('new-password-123', $user->fresh()->password))->toBeTrue();
 });
+
+test('simplified chinese can be saved as the profile locale', function () {
+    [$user, $component] = generalSettingWithProfile();
+
+    $component->set('profile.locale', 'zh_CN')
+        ->call('saveProfile')
+        ->assertHasNoErrors();
+
+    expect($user->fresh()->profile->locale)->toBe('zh_CN');
+});

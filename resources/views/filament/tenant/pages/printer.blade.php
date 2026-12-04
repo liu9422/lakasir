@@ -100,7 +100,7 @@
           </style></head><body><div class="r">
             <div class="c"><b>${esc(@js(__('Test print')))}</b></div>
             ${$wire.data.header ? `<div class="c">${esc($wire.data.header)}</div>` : ''}
-            <hr>${line(@js(__('Paper width')), width)}${line('Item', '2 x 10.000')}${line(@js(__('Total')), '20.000')}<hr>
+            <hr>${line(@js(__('Paper width')), width)}${line(@js(__('Item')), '2 x 10.000')}${line(@js(__('Total')), '20.000')}<hr>
             <div class="c">${esc($wire.data.footer || @js(__('Thank you!')))}</div>
           </div></body></html>`;
         const frame = document.createElement('iframe');
@@ -140,8 +140,8 @@
 
           printerAction.align('left')
             .text('-------------------------------')
-            .table(['Cashier', 'Nama kasir'])
-            .table(['Payment method', 'Cash'])
+            .table([@js(__('Cashier')), @js(__('Cashier name'))])
+            .table([@js(__('Payment method')), @js(__('Cash'))])
             .text('-------------------------------')
             .tableCustom([
               { text: 'Test 1'},
@@ -157,15 +157,15 @@
             .text(moneyFormat(2000))
             .text('-------------------------------')
             .tableCustom([
-              { text: 'Subtotal', style: 'B'},
+              { text: @js(__('Subtotal')), style: 'B'},
               { text: moneyFormat(5000) + ' x 1', style: 'B'}
             ])
             .tableCustom([
-              { text: 'Tax', style: 'B'},
+              { text: @js(__('Tax')), style: 'B'},
               { text: moneyFormat(5000) + ' x 1', style: 'B'}
             ])
             .tableCustom([
-              { text: 'Total price', style: 'B'},
+              { text: @js(__('Total price')), style: 'B'},
               { text: moneyFormat(5000) + ' x 1', style: 'B'}
             ])
             .newLine()

@@ -2,14 +2,7 @@
 
 namespace App\Constants;
 
-use Sheenazien8\Konstantiq\ConstanstAbstraction;
-
-/**
- * Class Role
- *
- * @author sheenazien8
- */
-class Role extends ConstanstAbstraction
+class Role extends Constant
 {
     const admin = 'admin';
 }

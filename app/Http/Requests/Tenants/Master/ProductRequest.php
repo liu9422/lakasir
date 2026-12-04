@@ -60,7 +60,7 @@ class ProductRequest extends FormRequest
                         $query->where('product_id', '!=', $product->id);
                     }
                     if ($query->exists()) {
-                        $fail('The barcode has already been taken.');
+                        $fail(__('The barcode has already been taken.'));
                     }
                 }
             }],

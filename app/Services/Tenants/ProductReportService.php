@@ -44,8 +44,8 @@ class ProductReportService
             'shop_location' => $about?->shop_location,
             'business_type' => $about?->business_type,
             'owner_name' => $about?->owner_name,
-            'start_date' => $startDate->setTimezone($timezone)->format('d F Y'),
-            'end_date' => $endDate->setTimezone($timezone)->subDay()->format('d F Y'),
+            'start_date' => $startDate->setTimezone($timezone)->translatedFormat('d F Y'),
+            'end_date' => $endDate->setTimezone($timezone)->subDay()->translatedFormat('d F Y'),
         ];
 
         $reports = [];

@@ -16,9 +16,10 @@ class TenantLogin extends Login
         /** @var User $user */
         $user = Filament::auth()->user();
         $user->resolveCompany()?->makeCurrent();
+        app()->setLocale($user->profile?->locale ?: config('app.locale', 'en'));
         if (! $user->can('access web app')) {
             throw ValidationException::withMessages([
-                'data.email' => 'You do not have permission to access the web app',
+                'data.email' => __('You do not have permission to access the web app'),
             ]);
         }
         $user->profile()->updateOrCreate(

@@ -22,7 +22,7 @@ class CashDrawerController extends Controller
 
         if (CashDrawer::lastOpened()->exists()) {
             return $this->buildResponse()
-                ->setMessage('cash drawer is already open, close it before opening a new one')
+                ->setMessage(__('cash drawer is already open, close it before opening a new one'))
                 ->setCode(409)
                 ->present();
         }
@@ -33,7 +33,7 @@ class CashDrawerController extends Controller
         ]);
 
         return $this->buildResponse()
-            ->setMessage('success store money to cash drawer for today')
+            ->setMessage(__('success store money to cash drawer for today'))
             ->present();
     }
 
@@ -46,7 +46,7 @@ class CashDrawerController extends Controller
         $lastOpenedCashDrawer = CashDrawer::lastOpened()->first();
         if (! $lastOpenedCashDrawer) {
             return $this->buildResponse()
-                ->setMessage('cash drawer already closed or not opened yet')
+                ->setMessage(__('cash drawer already closed or not opened yet'))
                 ->setCode(422)
                 ->present();
         }
@@ -58,7 +58,7 @@ class CashDrawerController extends Controller
         ]);
 
         return $this->buildResponse()
-            ->setMessage('success close cash drawer for today')
+            ->setMessage(__('success close cash drawer for today'))
             ->present();
     }
 
@@ -67,7 +67,7 @@ class CashDrawerController extends Controller
         $lastOpenedCashDrawer = CashDrawer::lastOpened()->first();
         if (! $lastOpenedCashDrawer) {
             return $this->buildResponse()
-                ->setMessage('cash drawer already closed or not opened yet')
+                ->setMessage(__('cash drawer already closed or not opened yet'))
                 ->setCode(404)
                 ->present();
         }
@@ -99,14 +99,14 @@ class CashDrawerController extends Controller
         }
         if (! $cashDrawer) {
             return $this->buildResponse()
-                ->setMessage('cash drawer not found or not opened yet')
+                ->setMessage(__('cash drawer not found or not opened yet'))
                 ->setCode(404)
                 ->present();
         }
 
         return $this->buildResponse()
             ->setData($cashDrawerService->summary($cashDrawer))
-            ->setMessage('success get cash drawer summary')
+            ->setMessage(__('success get cash drawer summary'))
             ->present();
     }
 }

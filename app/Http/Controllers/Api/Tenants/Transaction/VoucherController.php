@@ -31,7 +31,7 @@ class VoucherController extends Controller
                 'discount' => $discount,
                 'total_after_discount' => $totalPrice - $discount,
             ])
-            ->setMessage('voucher can be used')
+            ->setMessage(__('voucher can be used'))
             ->present();
     }
 }

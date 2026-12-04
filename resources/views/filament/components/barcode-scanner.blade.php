@@ -30,47 +30,41 @@
 
 
     const startScanner = () => {
-        if (!window.Html5QrcodeScanner) {
-            setTimeout(startScanner, 100);
-            return;
-        }
+        window.loadHtml5Qrcode()
+            .then(() => {
+                const html5QrcodeScanner = new Html5QrcodeScanner(
+                    readerId,
+                    {
+                        fps: 10,
+                        qrbox: { width: 250, height: 150 },
+                        formatsToSupport: [
+                            Html5QrcodeSupportedFormats.EAN_13,
+                            Html5QrcodeSupportedFormats.CODE_128,
+                            Html5QrcodeSupportedFormats.UPC_A,
+                            Html5QrcodeSupportedFormats.UPC_E,
+                            Html5QrcodeSupportedFormats.CODE_39,
+                            Html5QrcodeSupportedFormats.ITF,
+                        ]
+                    },
+                    /* verbose= */ false
+                );
 
+                html5QrcodeScanner.render(onScanSuccess, onScanFailure);
 
-        const html5QrcodeScanner = new Html5QrcodeScanner(
-            readerId,
-            {
-                fps: 10,
-                qrbox: { width: 250, height: 150 },
-                formatsToSupport: [
-                    Html5QrcodeSupportedFormats.EAN_13,
-                    Html5QrcodeSupportedFormats.CODE_128,
-                    Html5QrcodeSupportedFormats.UPC_A,
-                    Html5QrcodeSupportedFormats.UPC_E,
-                    Html5QrcodeSupportedFormats.CODE_39,
-                    Html5QrcodeSupportedFormats.ITF,
-                ]
-            },
-            /* verbose= */ false
-        );
-
-
-        html5QrcodeScanner.render(onScanSuccess, onScanFailure);
-
-
-        const closeButton = findCloseButton();
-        if (closeButton) {
-            closeButton.addEventListener('click', () => {
-
-                if (html5QrcodeScanner && html5QrcodeScanner.getState() === Html5QrcodeScannerState.SCANNING) {
-                    html5QrcodeScanner.clear().catch(err => {
-                        console.error('Failed to clear the scanner.', err);
+                const closeButton = findCloseButton();
+                if (closeButton) {
+                    closeButton.addEventListener('click', () => {
+                        if (html5QrcodeScanner && html5QrcodeScanner.getState() === Html5QrcodeScannerState.SCANNING) {
+                            html5QrcodeScanner.clear().catch(err => {
+                                console.error('Failed to clear the scanner.', err);
+                            });
+                        }
                     });
                 }
-            });
-        }
+            })
+            .catch(err => console.error('Failed to load the barcode scanner.', err));
     };
 
-    
     startScanner();
 ">
     {{-- wire:ignore prevents Livewire from diffing library-injected DOM --}}

@@ -60,11 +60,14 @@ class StockOpnameResource extends Resource
                     ->label(__('Item amounts'))
                     ->counts('stockOpnameItems'),
                 TextColumn::make('date')
-                    ->date(),
+                    ->date()
+                    ->translateLabel(),
                 TextColumn::make('approved_at')
-                    ->dateTime(timezone: Profile::get()->timezone),
+                    ->dateTime(timezone: Profile::get()->timezone)
+                    ->translateLabel(),
                 TextColumn::make('status')
                     ->translateLabel()
+                    ->formatStateUsing(fn (string $state): string => StockOpnameStatus::getTitle($state))
                     ->badge()
                     ->icon(fn (string $state): string => match ($state) {
                         StockOpnameStatus::pending => 'heroicon-s-clock',
@@ -79,16 +82,20 @@ class StockOpnameResource extends Resource
             ])
             ->filters([
                 SelectFilter::make('status')
+                    ->translateLabel()
                     ->options(StockOpnameStatus::all()->toArray()),
                 Filter::make('date')
+                    ->translateLabel()
                     ->form([
                         DatePicker::make('start_date')
+                            ->translateLabel()
                             ->native(false)
                             ->format('Y-m-d')
                             ->timezone(Profile::get()->timezone)
                             ->date()
                             ->closeOnDateSelection(),
                         DatePicker::make('end_date')
+                            ->translateLabel()
                             ->native(false)
                             ->format('Y-m-d')
                             ->timezone(Profile::get()->timezone)
@@ -100,7 +107,10 @@ class StockOpnameResource extends Resource
                             return null;
                         }
 
-                        return Carbon::parse($data['start_date'])->toFormattedDateString().' s/d '.Carbon::parse($data['end_date'])->toFormattedDateString();
+                        return __(':start to :end', [
+                            'start' => Carbon::parse($data['start_date'])->translatedFormat('M j, Y'),
+                            'end' => Carbon::parse($data['end_date'])->translatedFormat('M j, Y'),
+                        ]);
                     })
                     ->query(function (Builder $query, array $data): Builder {
                         $startDate = $data['start_date'];
@@ -128,6 +138,7 @@ class StockOpnameResource extends Resource
     {
         return $infolist->schema([
             TextEntry::make('status')
+                ->formatStateUsing(fn (string $state): string => StockOpnameStatus::getTitle($state))
                 ->badge()
                 ->icon(fn (string $state): string => match ($state) {
                     StockOpnameStatus::pending => 'heroicon-s-clock',

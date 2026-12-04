@@ -89,7 +89,7 @@ class UploadedFile extends Model
         $tmpDisk = config('filesystems.tmp_disk');
 
         if (! Storage::disk($tmpDisk)->exists($this->name)) {
-            throw new Exception('File in temp directory is not found');
+            throw new Exception(__('File in temp directory is not found'));
         }
 
         $relativePath = $directory.'/'.$this->name;

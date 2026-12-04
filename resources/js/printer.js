@@ -45,16 +45,7 @@ class Printer {
         return true;
       } else {
         console.log('No USB device with the specified vendor ID found');
-        new FilamentNotification()
-          .title('You should choose the printer first in printer setting')
-          .danger()
-          .actions([
-            new FilamentNotificationAction('Setting')
-              .icon('heroicon-o-cog-6-tooth')
-              .button()
-              .url('/member/printer'),
-          ])
-          .send()
+        showPrinterSettingNotification();
       }
     } catch (e) {
       console.error(e);

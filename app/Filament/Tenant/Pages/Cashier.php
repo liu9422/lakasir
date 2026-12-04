@@ -232,7 +232,7 @@ class Cashier extends Page implements HasForms, HasTable
             ->schema([
                 Select::make('member_id')
                     ->visible(hasFeatureAndPermission(FeaturesMember::class))
-                    ->label('Member')
+                    ->label(__('Member'))
                     ->getSearchResultsUsing(function (string $search): array {
                         return Member::query()
                             ->where('name', 'like', "%{$search}%")

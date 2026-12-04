@@ -46,7 +46,7 @@ class ProductController extends Controller
         $products->create($request->validated());
 
         return $this->buildResponse()
-            ->setMessage('success creating items')
+            ->setMessage(__('success creating items'))
             ->present();
     }
 
@@ -56,12 +56,12 @@ class ProductController extends Controller
         $modelByCode = Product::findByBarcodeOrSku($product);
 
         if ($modelById && $modelByCode && $modelById->getKey() !== $modelByCode->getKey()) {
-            abort(409, 'Ambiguous product identifier');
+            abort(409, __('Ambiguous product identifier'));
         }
 
         $model = $modelById ?? $modelByCode;
         if (! $model) {
-            abort(404, 'Product not found');
+            abort(404, __('Product not found'));
         }
 
         $model->load(['category', 'stocks']);
@@ -77,7 +77,7 @@ class ProductController extends Controller
         $products->update(Product::findOrFail($request->route('product')), $request->validated());
 
         return $this->buildResponse()
-            ->setMessage('success updating items')
+            ->setMessage(__('success updating items'))
             ->present();
     }
 
@@ -86,7 +86,7 @@ class ProductController extends Controller
         $products->delete($product);
 
         return $this->buildResponse()
-            ->setMessage('success deleting items')
+            ->setMessage(__('success deleting items'))
             ->present();
     }
 }

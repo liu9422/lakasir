@@ -13,7 +13,7 @@ class PaymentMethodController extends Controller
 
         return $this->buildResponse()
             ->setData($paymentMethods)
-            ->setMessage('success get payment methods')
+            ->setMessage(__('success get payment methods'))
             ->present();
     }
 }

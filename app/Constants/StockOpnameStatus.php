@@ -2,9 +2,7 @@
 
 namespace App\Constants;
 
-use Sheenazien8\Konstantiq\ConstanstAbstraction;
-
-class StockOpnameStatus extends ConstanstAbstraction
+class StockOpnameStatus extends Constant
 {
     const pending = 'pending';
 

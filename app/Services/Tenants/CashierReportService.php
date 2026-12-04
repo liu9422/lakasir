@@ -38,8 +38,8 @@ class CashierReportService
             'shop_location' => $about?->shop_location,
             'business_type' => $about?->business_type,
             'owner_name' => $about?->owner_name,
-            'start_date' => $startDate->setTimezone($timezone)->format('d F Y'),
-            'end_date' => $endDate->subDay()->setTimezone($timezone)->format('d F Y'),
+            'start_date' => $startDate->setTimezone($timezone)->translatedFormat('d F Y'),
+            'end_date' => $endDate->subDay()->setTimezone($timezone)->translatedFormat('d F Y'),
         ];
         $reports = [];
 
@@ -62,7 +62,7 @@ class CashierReportService
 
             $reports[] = [
                 'id' => $selling->id,
-                'created_at' => Carbon::parse($selling->created_at)->setTimezone($tzName)->format('d F Y h:i'),
+                'created_at' => Carbon::parse($selling->created_at)->setTimezone($tzName)->translatedFormat('d F Y h:i'),
                 'number' => $selling->code,
                 'user' => $selling->user?->name ?? $selling->user?->email,
                 'transaction' => [

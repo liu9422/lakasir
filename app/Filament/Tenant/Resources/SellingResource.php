@@ -78,7 +78,7 @@ class SellingResource extends Resource
                     ->visible(feature(ProductInitialPrice::class))
                     ->money(Setting::get('currency', 'IDR')),
             ])
-            ->searchPlaceholder('Search (Code, User, Customer Number')
+            ->searchPlaceholder(__('Search (Code, User, Customer Number)'))
             ->header(view('filament.tenant.resources.sellings.headers.overview', [
                 'start_date' => request()->input('tableFilters.date.start_date'),
                 'end_date' => request()->input('tableFilters.date.end_date'),
@@ -89,14 +89,17 @@ class SellingResource extends Resource
                     // Only the three columns the label needs, not whole models.
                     ->options(User::query()->get(['id', 'name', 'email'])->mapWithKeys(fn (User $user) => [$user->id => $user->cashier_name])),
                 Filter::make('date')
+                    ->translateLabel()
                     ->form([
                         DatePicker::make('start_date')
+                            ->translateLabel()
                             ->native(false)
                             ->format('Y-m-d')
                             ->timezone(Profile::get()->timezone)
                             ->date()
                             ->closeOnDateSelection(),
                         DatePicker::make('end_date')
+                            ->translateLabel()
                             ->native(false)
                             ->format('Y-m-d')
                             ->timezone(Profile::get()->timezone)
@@ -108,7 +111,10 @@ class SellingResource extends Resource
                             return null;
                         }
 
-                        return Carbon::parse($data['start_date'])->toFormattedDateString().' s/d '.Carbon::parse($data['end_date'])->toFormattedDateString();
+                        return __(':start to :end', [
+                            'start' => Carbon::parse($data['start_date'])->translatedFormat('M j, Y'),
+                            'end' => Carbon::parse($data['end_date'])->translatedFormat('M j, Y'),
+                        ]);
                     })
                     ->query(function (Builder $query, array $data): Builder {
                         $startDate = $data['start_date'];

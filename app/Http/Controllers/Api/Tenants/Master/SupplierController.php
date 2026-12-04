@@ -31,7 +31,7 @@ class SupplierController extends Controller
 
         $supplier = Supplier::create($request->only(['name', 'phone_number', 'email', 'address', 'city', 'country']));
 
-        return $this->success($supplier, 'success creating items');
+        return $this->success($supplier, __('success creating items'));
     }
 
     public function show(Supplier $supplier)
@@ -45,14 +45,14 @@ class SupplierController extends Controller
 
         $supplier->update($request->only(['name', 'phone_number', 'email', 'address', 'city', 'country']));
 
-        return $this->success($supplier, 'success update items');
+        return $this->success($supplier, __('success update items'));
     }
 
     public function destroy(Supplier $supplier)
     {
         $supplier->delete();
 
-        return $this->success([], 'success delete items');
+        return $this->success([], __('success delete items'));
     }
 
     /**

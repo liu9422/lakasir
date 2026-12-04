@@ -43,27 +43,30 @@ class AppUpdateService
         $logger = $this->logger;
         $log = fn ($text) => $logger ? $logger($text) : info($text);
 
-        $log('🔍 Checking for updates...');
+        $log(__('🔍 Checking for updates...'));
         $currentVersion = app(UpdateChecker::class)->getCurrentVersion();
 
-        $response = Http::get($this->url);
+        $response = Http::connectTimeout(5)->timeout(15)->get($this->url);
 
         if (! $response->ok()) {
-            throw new Exception('Failed to fetch update $log.');
+            throw new Exception(__('Failed to fetch update log.'));
         }
 
         $latest = $response->json();
         $latestVersion = ltrim($latest['tag_name'], 'v');
 
-        $log('📦 Current version: '.$currentVersion);
-        $log('📦 Latest version: '.$latestVersion);
+        $log(__('📦 Current version: :version', ['version' => $currentVersion]));
+        $log(__('📦 Latest version: :version', ['version' => $latestVersion]));
 
         if (version_compare($latestVersion, $currentVersion, '<=')) {
-            $log('✅ You are already on the latest version.');
+            $log(__('✅ You are already on the latest version.'));
 
             return;
         }
-        $log('🚀 Updating from v'.$currentVersion.' to v'.$latestVersion.'...');
+        $log(__('🚀 Updating from v:current to v:latest...', [
+            'current' => $currentVersion,
+            'latest' => $latestVersion,
+        ]));
 
         $zipUrl = $latest['assets'][0]['browser_download_url'];
         $zipSize = $latest['assets'][0]['size'];
@@ -78,18 +81,18 @@ class AppUpdateService
 
         $readStream = fopen($zipUrl, 'r', false, $context);
         if (! $readStream) {
-            throw new Exception('Failed to open update ZIP stream.');
+            throw new Exception(__('Failed to open update ZIP stream.'));
         }
 
         $writeStream = fopen($zipPath, 'w');
         if (! $writeStream) {
-            throw new Exception('Failed to create ZIPxfile.');
+            throw new Exception(__('Failed to create ZIP file.'));
         }
 
         $chunkSize = 1024 * 512; // 512 KB
 
         $progress = progress(
-            label: '📥 Downloading update...',
+            label: __('📥 Downloading update...'),
             steps: $zipSize,
         );
         $progress->start();
@@ -104,7 +107,7 @@ class AppUpdateService
 
         $progress->finish();
 
-        $log('✅ Download completed.');
+        $log(__('✅ Download completed.'));
 
         // The archive replaces every PHP file in the install, so it must be the
         // one we published. A digest from the release API is not enough on its
@@ -115,24 +118,24 @@ class AppUpdateService
         if (! $this->digestMatches($zipPath, (string) $expectedDigest)) {
             unlink($zipPath);
 
-            throw new Exception('❌ The update archive does not match the published digest.');
+            throw new Exception(__('❌ The update archive does not match the published digest.'));
         }
 
         $zip = new ZipArchive;
         if ($zip->open($zipPath) === true) {
-            $log('☕ Extracting downloaded files...');
+            $log(__('☕ Extracting downloaded files...'));
             $extractPath = storage_path('app/update/lakasir/');
             $zip->extractTo($extractPath);
             $zip->close();
         } else {
-            throw new Exception('❌ Failed to extract zip.');
+            throw new Exception(__('❌ Failed to extract zip.'));
         }
 
         $folders = glob(storage_path('app/update/*'), GLOB_ONLYDIR);
         $updateFolder = $folders[0] ?? null;
 
         if (! $updateFolder) {
-            throw new Exception('❌ Update folder not found.');
+            throw new Exception(__('❌ Update folder not found.'));
         }
 
         $exclude = ['.env', 'storage'];
@@ -140,7 +143,7 @@ class AppUpdateService
         $this->copyFolder($updateFolder, base_path(), $exclude, $log);
 
         unlink($zipPath);
-        $log('🗑️ Cleaning up...');
+        $log(__('🗑️ Cleaning up...'));
         File::deleteDirectory(storage_path('app/update'));
 
         foreach ($this->artisanAfterUpdate as $key => $command) {
@@ -148,13 +151,13 @@ class AppUpdateService
         }
 
         foreach ($this->commandsAfterUpdate as $command) {
-            $log('💻 Running command: '.$command);
+            $log(__('💻 Running command: :command', ['command' => $command]));
             exec($command);
         }
 
         file_put_contents(base_path('version.txt'), $latestVersion);
 
-        $log("✅ Update to v$latestVersion completed.");
+        $log(__('✅ Update to v:version completed.', ['version' => $latestVersion]));
         Cache::forget('update:progress');
     }
 
@@ -169,7 +172,7 @@ class AppUpdateService
 
     protected function copyFolder($from, $to, $exclude, $log)
     {
-        $log('📦 Copying files...');
+        $log(__('📦 Copying files...'));
         foreach (File::allFiles($from) as $file) {
             $relativePath = str_replace($from.'/', '', $file->getPathname());
             foreach ($exclude as $skip) {
@@ -187,7 +190,7 @@ class AppUpdateService
     {
         $logger = $this->logger;
         $log = fn ($text) => $logger ? $logger($text) : info($text);
-        $log('📦 Backing up app...');
+        $log(__('📦 Backing up app...'));
         $currentVersion = app(UpdateChecker::class)->getCurrentVersion();
         $path = storage_path('app/backups/app-backup-'.$currentVersion.'.zip');
         $backupDir = dirname($path);
@@ -201,7 +204,7 @@ class AppUpdateService
 
         $zip = new ZipArchive;
         if ($zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-            throw new Exception('Could not create backup zip file.');
+            throw new Exception(__('Could not create backup zip file.'));
         }
 
         $base = base_path();
@@ -228,7 +231,7 @@ class AppUpdateService
         }
 
         $zip->close();
-        $log('✅ App backed up successfully');
+        $log(__('✅ App backed up successfully'));
     }
 
     public function restoreApp()
@@ -244,12 +247,12 @@ class AppUpdateService
         if ($latestBackup) {
             $path = $latestBackup->getRealPath();
         } else {
-            throw new Exception('No backup files found.');
+            throw new Exception(__('No backup files found.'));
         }
 
         $zip = new ZipArchive;
         if ($zip->open($path) !== true) {
-            throw new Exception('Could not open backup zip file.');
+            throw new Exception(__('Could not open backup zip file.'));
         }
 
         $zip->extractTo(base_path());
@@ -267,11 +270,11 @@ class AppUpdateService
         $logger = $this->logger;
         $log = fn ($text) => $logger ? $logger($text) : info($text);
         if (is_int($key)) {
-            $log('💻 Running artisan command: '.$command);
+            $log(__('💻 Running artisan command: :command', ['command' => $command]));
             Artisan::call($command);
         }
         if (is_string($key)) {
-            $log('💻 Running artisan command: '.$key);
+            $log(__('💻 Running artisan command: :command', ['command' => $key]));
             Artisan::call($key, $command);
         }
     }

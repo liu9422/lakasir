@@ -127,36 +127,6 @@ parameters:
 			path: app/Filament/Tenant/Pages/CashierReport.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$address\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Tenant/Pages/GeneralSetting.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$locale\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Tenant/Pages/GeneralSetting.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$phone\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Tenant/Pages/GeneralSetting.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$photo\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Tenant/Pages/GeneralSetting.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$timezone\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Filament/Tenant/Pages/GeneralSetting.php
-
-		-
 			message: '#^Call to an undefined static method App\\Filament\\Tenant\\Pages\\GeneralSetting\:\:getRouteBaseName\(\)\.$#'
 			identifier: staticMethod.notFound
 			count: 1
@@ -937,12 +907,6 @@ parameters:
 			path: app/Filament/Tenant/Resources/VoucherResource.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$photo\.$#'
-			identifier: property.notFound
-			count: 2
-			path: app/Http/Controllers/Api/Tenants/ProfileController.php
-
-		-
 			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$password\.$#'
 			identifier: property.notFound
 			count: 1
@@ -1085,30 +1049,6 @@ parameters:
 			identifier: method.notFound
 			count: 1
 			path: app/Http/Resources/ProductCollection.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$address\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Resources/ProfileResource.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$locale\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Resources/ProfileResource.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$phone\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Resources/ProfileResource.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$photo\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Http/Resources/ProfileResource.php
 
 		-
 			message: '#^Access to an undefined property App\\Http\\Resources\\StockCollection\:\:\$date\.$#'
@@ -1363,12 +1303,6 @@ parameters:
 			path: app/Models/Tenants/SecureInitialPrice.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$timezone\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Models/Tenants/Selling.php
-
-		-
 			message: '#^PHPDoc tag @mixin contains unknown class App\\Models\\Tenants\\IdeHelperSelling\.$#'
 			identifier: class.notFound
 			count: 1
@@ -1441,12 +1375,6 @@ parameters:
 			path: app/Models/Tenants/UploadedFile.php
 
 		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$photo\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Models/Tenants/User.php
-
-		-
 			message: '#^PHPDoc tag @mixin contains unknown class App\\Models\\Tenants\\IdeHelperUser\.$#'
 			identifier: class.notFound
 			count: 1
@@ -1469,12 +1397,6 @@ parameters:
 			identifier: class.notFound
 			count: 1
 			path: app/Models/Tenants/Voucher.php
-
-		-
-			message: '#^Access to an undefined property Illuminate\\Database\\Eloquent\\Model\:\:\$locale\.$#'
-			identifier: property.notFound
-			count: 1
-			path: app/Notifications/StockRunsOut.php
 
 		-
 			message: '#^Access to an undefined property App\\Models\\Tenants\\Product\:\:\$expired\.$#'

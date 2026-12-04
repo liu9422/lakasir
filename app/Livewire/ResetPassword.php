@@ -58,7 +58,7 @@ class ResetPassword extends Component
             ]);
         }
 
-        session()->flash('message', 'Password reset successfully.');
+        session()->flash('message', __('Password reset successfully.'));
 
         $this->reset(['password', 'password_confirmation']);
     }

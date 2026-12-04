@@ -20,10 +20,10 @@ class ListPermissions extends ListRecords
     public function getTabs(): array
     {
         return [
-            'all' => Tab::make(),
-            'web' => Tab::make()
+            'all' => Tab::make()->label(__('All')),
+            'web' => Tab::make()->label(__('Web'))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('guard_name', 'web')),
-            'mobile app' => Tab::make()
+            'mobile app' => Tab::make()->label(__('Mobile App'))
                 ->modifyQueryUsing(fn (Builder $query) => $query->where('guard_name', 'sanctum')),
         ];
     }

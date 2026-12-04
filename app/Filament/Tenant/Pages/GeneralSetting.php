@@ -31,6 +31,7 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Pennant\Feature;
 use Livewire\Features\SupportFileUploads\TemporaryUploadedFile;
@@ -323,7 +324,7 @@ class GeneralSetting extends Page implements HasActions, HasForms
             'profile.name' => ['nullable', 'string', 'max:255'],
             'profile.email' => ['required', 'email', 'unique:users,email,'.auth()->id()],
             'profile.timezone' => ['required'],
-            'profile.locale' => ['required'],
+            'profile.locale' => ['required', Rule::in(array_keys(config('app.supported_locales')))],
             'profile.password' => ['nullable', 'confirmed', Password::default()],
         ]);
 

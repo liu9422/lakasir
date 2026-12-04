@@ -21,7 +21,7 @@ class ProvisionController extends Controller
         $secret = (string) config('license.provision_secret');
 
         if ($secret === '') {
-            return response()->json(['success' => false, 'message' => 'Provisioning is not enabled'], 404);
+            return response()->json(['success' => false, 'message' => __('Provisioning is not enabled')], 404);
         }
 
         $given = (string) $request->header('X-Provision-Secret', '');

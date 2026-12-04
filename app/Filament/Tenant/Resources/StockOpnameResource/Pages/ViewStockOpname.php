@@ -47,8 +47,10 @@ class ViewStockOpname extends ViewRecord
     {
         return [
             Action::make('update_status')
+                ->label(__('Update status'))
                 ->form([
                     Select::make('status')
+                        ->translateLabel()
                         ->required()
                         ->default($this->record->status)
                         ->options(Arr::where(StockOpnameStatus::all()->toArray(), function ($data, $key) {

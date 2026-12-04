@@ -12,7 +12,7 @@ class PrinterController extends Controller
     {
         return $this->buildResponse()
             ->setData(Printer::all())
-            ->setMessage('Data retrieved successfully')
+            ->setMessage(__('Data retrieved successfully'))
             ->present();
     }
 
@@ -21,7 +21,7 @@ class PrinterController extends Controller
         Printer::create($request->validated());
 
         return $this->buildResponse()
-            ->setMessage('Data saved successfully')
+            ->setMessage(__('Data saved successfully'))
             ->present();
     }
 
@@ -30,7 +30,7 @@ class PrinterController extends Controller
         $printer->update($request->validated());
 
         return $this->buildResponse()
-            ->setMessage('Data updated successfully')
+            ->setMessage(__('Data updated successfully'))
             ->present();
     }
 
@@ -39,7 +39,7 @@ class PrinterController extends Controller
         $printer->delete();
 
         return $this->buildResponse()
-            ->setMessage('Data deleted successfully')
+            ->setMessage(__('Data deleted successfully'))
             ->present();
     }
 }

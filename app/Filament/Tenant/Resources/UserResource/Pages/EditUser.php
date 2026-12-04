@@ -20,7 +20,7 @@ class EditUser extends EditRecord
                 ->action(function ($record) {
                     if (Filament::auth()->id() == $record->id) {
                         Notification::make()
-                            ->title('You cannot delete yourself')
+                            ->title(__('You cannot delete yourself'))
                             ->warning()
                             ->send();
 

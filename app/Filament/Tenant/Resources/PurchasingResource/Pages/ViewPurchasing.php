@@ -33,8 +33,10 @@ class ViewPurchasing extends ViewRecord
     {
         return [
             Action::make('update_status')
+                ->label(__('Update status'))
                 ->form([
                     Select::make('status')
+                        ->translateLabel()
                         ->required()
                         ->default($this->record->status)
                         ->options(Arr::where(PurchasingStatus::all()->toArray(), function ($key) {

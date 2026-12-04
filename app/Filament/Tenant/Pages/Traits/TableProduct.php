@@ -116,7 +116,7 @@ trait TableProduct
                                 function (Product $product) {
                                     return function (string $attribute, $value, Closure $fail) use ($product) {
                                         if (! $this->validateStock($product, $value)) {
-                                            $fail('Stock is out');
+                                            $fail(__('Stock is out'));
                                         }
                                     };
                                 },

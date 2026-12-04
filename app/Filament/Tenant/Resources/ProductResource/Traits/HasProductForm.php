@@ -136,8 +136,8 @@ trait HasProductForm
         return Select::make('type')
             ->translateLabel()
             ->options([
-                'product' => 'Product',
-                'service' => 'Service',
+                'product' => __('Product'),
+                'service' => __('Service'),
             ])
             ->visible(Feature::active(ProductType::class))
             ->afterStateUpdated(function (mixed $state, Set $set) {
@@ -168,8 +168,8 @@ trait HasProductForm
                     ->suffixAction(
                         Action::make('scan')
                             ->icon('heroicon-o-camera')
-                            ->label('Scan')
-                            ->modalHeading('Scan a barcode')
+                            ->label(__('Scan'))
+                            ->modalHeading(__('Scan a barcode'))
                             ->modalContent(fn (Action $action) => view('filament.components.barcode-scanner', [
                                 'statePath' => $action->getComponent()->getStatePath(),
                             ]))
@@ -178,7 +178,7 @@ trait HasProductForm
                             ->modalCloseButton(false)
                             ->modalSubmitAction(false)
                             ->modalCancelAction(
-                                fn (StaticAction $action) => $action->label('Cancel')
+                                fn (StaticAction $action) => $action->label(__('Cancel'))
                                     ->extraAttributes([
                                         'id' => 'close-barcode-scanner-button',
                                     ])
